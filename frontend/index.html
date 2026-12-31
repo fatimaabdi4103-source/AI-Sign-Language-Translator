@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f8">
+  <title>Sign Subtitles — Live ASL captions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Sign Subtitles home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span>
+      <span>sign<span class="brand-light">subtitles</span></span>
+    </a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a class="nav-link active" href="index.html">Live captions</a>
+      <a class="nav-link" href="train.html">Model training</a>
+      <span class="nav-divider"></span>
+      <span class="privacy-chip"><span></span> On-device camera</span>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro-row">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> ACCESSIBILITY, IN THE MOMENT</div>
+        <h1>Let your hands <span>be heard.</span></h1>
+        <p class="intro-copy">Live subtitles for a handful of everyday ASL signs. Set up your camera, find a comfortable position, and start signing.</p>
+      </div>
+      <div class="session-note"><span class="note-icon" aria-hidden="true">✳</span><span>Made for one-on-one<br>conversations</span></div>
+    </section>
+
+    <section class="workspace" aria-label="Live sign subtitle workspace">
+      <div class="camera-panel">
+        <div class="panel-heading">
+          <div><span class="section-kicker">LIVE VIEW</span><h2>Your camera</h2></div>
+          <div id="cameraBadge" class="camera-badge"><span class="badge-dot"></span><span id="cameraBadgeText">Camera off</span></div>
+        </div>
+        <div class="video-stage" id="videoStage">
+          <video id="cameraVideo" width="640" height="480" autoplay muted playsinline aria-label="Mirrored camera preview"></video>
+          <canvas id="overlayCanvas" width="640" height="480" aria-hidden="true"></canvas>
+          <div class="camera-empty" id="cameraEmpty">
+            <div class="camera-glyph"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="12" width="27" height="24" rx="5"/><path d="m32 20 10-6v20l-10-6"/><circle cx="18.5" cy="24" r="5"/></svg></div>
+            <strong>Your camera preview will appear here</strong>
+            <span>Position your head, shoulders, and hands in view</span>
+          </div>
+          <div class="frame-guide" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="video-label"><span class="live-dot"></span> PREVIEW</div>
+        </div>
+        <div class="camera-toolbar">
+          <div class="status-copy"><span class="status-indicator" id="statusIndicator"></span><span id="statusText" role="status" aria-live="polite">Ready</span></div>
+          <div class="camera-actions"><button id="startCamera" class="button button-primary"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Start camera</button><button id="stopCamera" class="button button-quiet" disabled>Stop camera</button></div>
+        </div>
+        <div class="permission-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3.8 7v5.4c0 4.2 3.5 7.9 8.2 8.8 4.7-.9 8.2-4.6 8.2-8.8V7L12 3Z"/><path d="m8.5 12.2 2.2 2.2 4.8-5"/></svg><span>Video is used for live tracking and is never saved.</span></div>
+      </div>
+
+      <aside class="right-column">
+        <section class="captions-card">
+          <div class="panel-heading caption-heading"><div><span class="section-kicker">YOUR CONVERSATION</span><h2>Live captions</h2></div><span class="caption-count" id="captionCount">0 / 5</span></div>
+          <div class="caption-display" id="captionDisplay" aria-live="polite" aria-label="Recognized sign subtitles">
+            <div class="caption-placeholder"><span class="quote-mark">“</span><p>Your subtitles will show up here as you sign.</p></div>
+          </div>
+          <div class="caption-footer"><span class="caption-status-dot"></span><span id="captionHint">Waiting for a sign</span><button id="clearCaptions" class="text-button" type="button">Clear</button></div>
+        </section>
+
+        <section class="record-card">
+          <div class="record-title-row"><div><span class="section-kicker">HELP THE MODEL LEARN</span><h2>Record a sign</h2></div><span class="record-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/></svg></span></div>
+          <p class="record-copy">Capture a short example to improve sign recognition.</p>
+          <label class="field-label" for="signSelect">Sign to record</label>
+          <div class="select-wrap"><select id="signSelect"><option value="2">Hello</option><option value="3">Thank you</option><option value="4">Yes</option><option value="5">No</option><option value="6">Help</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></div>
+          <label class="field-label" for="signerSelect">Signer</label>
+          <div class="select-wrap"><select id="signerSelect"><option value="S1">S1</option><option value="S2">S2</option><option value="S3">S3</option><option value="S4">S4</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></div>
+          <button id="recordButton" class="button record-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle class="record-core" cx="12" cy="12" r="3.5"/></svg><span>Record example</span></button>
+          <div class="record-feedback" id="recordFeedback" aria-live="polite"></div>
+          <div class="record-footer"><span>Saved this session</span><strong id="savedCount">0</strong></div>
+        </section>
+      </aside>
+    </section>
+
+    <section class="how-row"><div class="how-title"><span class="section-kicker">A LITTLE GUIDANCE</span><h2>Good to know</h2></div><div class="tip"><span class="tip-number">01</span><div><strong>Find your light</strong><p>Face a soft, steady light so your hands are easy to see.</p></div></div><div class="tip"><span class="tip-number">02</span><div><strong>Keep shoulders in frame</strong><p>Stay far enough back to keep your head and shoulders visible.</p></div></div><div class="tip"><span class="tip-number">03</span><div><strong>One sign at a time</strong><p>Hold a natural rhythm; captions appear after a sign is recognized twice.</p></div></div></section>
+    <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span><span>sign<span class="brand-light">subtitles</span></span></a><span>Small signs. Clearer conversations.</span><a href="train.html">Model training <span aria-hidden="true">↗</span></a></footer>
+  </main>
+</body>
+</html>

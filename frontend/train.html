@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f8"><title>Model training — Sign Subtitles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+  <script type="module" src="js/train.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span><span>sign<span class="brand-light">subtitles</span></span></a><nav class="topnav" aria-label="Main navigation"><a class="nav-link" href="index.html">Live captions</a><a class="nav-link active" href="train.html">Model training</a><span class="nav-divider"></span><span class="privacy-chip"><span></span> On-device camera</span></nav></header>
+  <main class="train-shell">
+    <a class="back-link" href="index.html">← Back to live captions</a>
+    <section class="train-intro"><div class="eyebrow"><span class="eyebrow-line"></span> THE RECOGNITION MODEL</div><h1>Teach the model <span>your signs.</span></h1><p>Train a six-sign recognizer with approved examples from the team. Samples stay as landmark points; camera recordings are never used.</p></section>
+    <section class="train-grid">
+      <div class="train-card"><span class="section-kicker">TRAINING RUN</span><h2>Build a sign recognition model</h2><p class="record-copy">Training uses S1, S2, and S3. S4 is held back to check how the model performs with a signer it has not seen.</p><button id="trainButton" class="button button-primary train-button"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Train model</button><div class="train-progress" aria-label="Training progress"><span id="progressBar"></span></div><div id="trainLog" class="train-log" role="log" aria-live="polite">Waiting to start. Make sure the API is running and approved recordings are available.</div><p class="training-note"><strong>Model setup:</strong> LSTM with 64 units, dropout 0.3, 32-unit dense layer, and six output classes.</p><div class="train-status" id="trainStatus">Ready when your approved examples are ready.</div></div>
+      <div class="train-card"><span class="section-kicker">HELD-OUT EVALUATION</span><h2>How well did it learn?</h2><p class="record-copy">The evaluation uses S4 samples that were not part of training.</p><div class="training-stats"><div class="stat-box"><strong id="sampleCount">—</strong><span>approved examples</span></div><div class="stat-box"><strong id="accuracy">—</strong><span>S4 accuracy</span></div></div><table class="confusion" id="confusionTable"><caption>Confusion matrix · actual signs by predicted signs</caption><tbody></tbody></table><p class="training-note">After training, place <strong>model.json</strong>, <strong>model.weights.bin</strong>, and <strong>labels.json</strong> in <strong>backend/model/</strong> to turn on live captions.</p></div>
+    </section>
+    <footer class="site-footer train-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span><span>sign<span class="brand-light">subtitles</span></span></a><span>Small signs. Clearer conversations.</span><a href="index.html">Live captions <span aria-hidden="true">↗</span></a></footer>
+  </main>
+</body>
+</html>
