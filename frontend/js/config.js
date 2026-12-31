@@ -1,0 +1,10 @@
+export const API_URL = 'http://localhost:8000';
+export const FRAME_COUNT = 30;
+export const FEATURE_COUNT = 144;
+export const FRAME_INTERVAL_MS = 66.67;
+export const CONFIDENCE_THRESHOLD = 0.80;
+export const SIGN_LABELS = ['none', 'hello', 'thank_you', 'yes', 'no', 'help'];
+export const SUBTITLE_TEXT = { hello: 'Hello', thank_you: 'Thank you', yes: 'Yes', no: 'No', help: 'Help' };
+export const MEDIAPIPE_VERSION = '0.10.14';
+export const HAND_MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+export const POSE_MODEL = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
