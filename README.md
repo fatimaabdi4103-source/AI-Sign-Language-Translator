@@ -46,4 +46,5 @@ The database file ("app.db") and recording data are not included in this GitHub 
 
 Team
 
-Database implementation and documentation – Database Team Member.
+Database implementation and documentation.
+Salma Muhumet Hassan
